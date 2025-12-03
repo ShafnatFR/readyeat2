@@ -9,5 +9,16 @@ class Payment extends Model
 {
     use HasFactory;
 
-    
+    protected $table = 'payments';
+    protected $fillable = [
+        'order_id',
+        'prof_image',
+        'amount',
+
+    ];
+
+    public function order()
+    {
+        return $this->belongsTo(Order::class);
+    }
 }

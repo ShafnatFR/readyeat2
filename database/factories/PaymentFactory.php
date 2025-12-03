@@ -2,6 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\Payment;
+use App\Models\Order;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -14,10 +16,13 @@ class PaymentFactory extends Factory
      *
      * @return array<string, mixed>
      */
+    protected $model = Payment::class;
     public function definition(): array
     {
         return [
-            //
+            'order_id' => Order::factory(),
+            'prof_image' => fake()->imageUrl(), // Simulasi path gambar bukti transfer
+            'amount' => fake()->numberBetween(50000, 500000),
         ];
     }
 }

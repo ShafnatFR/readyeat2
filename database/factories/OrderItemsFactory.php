@@ -2,22 +2,20 @@
 
 namespace Database\Factories;
 
+use App\Models\Order;
+use App\Models\Menu;
+use App\Models\OrderItems;
 use Illuminate\Database\Eloquent\Factories\Factory;
-
-/**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\OrderItems>
- */
 class OrderItemsFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
+    protected $model = OrderItems::class;
     public function definition(): array
     {
         return [
-            //
+            'order_id' => Order::factory(),
+            'menu_id' => Menu::factory(),
+            'quantity' => fake()->numberBetween(1, 5),
+            'price_at_purchase' => fake()->numberBetween(10000, 100000),
         ];
     }
 }
