@@ -2,12 +2,13 @@
 
 namespace Database\Factories;
 
+use App\Models\Menu;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\Menus;
 
-class MenusFactory extends Factory
+class MenuFactory extends Factory
 {
-    protected $model = Menus::class;
+    // Memberitahu factory bahwa ini untuk model Menu
+    protected $model = Menu::class;
 
     public function definition(): array
     {

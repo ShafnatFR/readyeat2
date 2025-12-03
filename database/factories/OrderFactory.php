@@ -2,13 +2,14 @@
 
 namespace Database\Factories;
 
-use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\User;
 use App\Models\Order;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
-class OrdersFactory extends Factory
+class OrderFactory extends Factory
 {
     protected $model = Order::class;
+
     public function definition(): array
     {
         return [
